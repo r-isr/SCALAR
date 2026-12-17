@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>SCALAR: Controlling Temporal Pseudo-Label Marginals for Stable Online Test-Time Adaptation</title>
+  <meta name="description" content="SCALAR is a plug-and-play module that controls the pseudo-label distribution over a short temporal window. In our experiments, SCALAR's benefit is largest when class usage contracts and adaptation becomes unstable. NeurIPS 2026.">
+  <meta property="og:title" content="SCALAR: Controlling Temporal Pseudo-Label Marginals for Stable Online Test-Time Adaptation">
+  <meta property="og:description" content="A plug-and-play module for continual test-time adaptation. In our experiments, SCALAR's benefit is largest when class usage contracts and adaptation becomes unstable. NeurIPS 2026.">
+  <meta property="og:image" content="https://r-isr.github.io/SCALAR/static/images/social_preview.png">
+  <meta property="og:type" content="website">
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+  <link rel="stylesheet" href="./static/css/scalar.css">
+</head>
+<body>
+
+<!-- ============================== TITLE, AUTHORS, LINKS ============================== -->
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-2 publication-title">Controlling Temporal Pseudo&#8209;Label Marginals for Stable Online Test&#8209;Time Adaptation</h1>
+          <div class="is-size-5 publication-authors">
+            <span class="author-block"><a href="mailto:rani.amar@biu.ac.il">Rani Amar</a>,</span>
+            <span class="author-block"><a href="mailto:ofir.lindenbaum@biu.ac.il">Ofir Lindenbaum</a></span>
+          </div>
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">Faculty of Engineering, Bar-Ilan University</span>
+          </div>
+          <div class="is-size-5 publication-venue">NeurIPS 2026</div>
+
+          <div class="column has-text-centered">
+            <div class="publication-links">
+              <span class="link-block">
+                <a href="https://arxiv.org/abs/2611.12242" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><svg viewBox="0 0 384 512" aria-hidden="true"><path d="M224 136V0H24C10.7 0 0 10.7 0 24v464c0 13.3 10.7 24 24 24h336c13.3 0 24-10.7 24-24V160H248c-13.2 0-24-10.8-24-24zm160-14.1v6.1H256V0h6.1c6.4 0 12.5 2.5 17 7l97.9 98c4.5 4.5 7 10.6 7 16.9z"/></svg></span>
+                  <span>Paper</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="https://github.com/r-isr/SCALAR" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></span>
+                  <span>Code</span>
+                </a>
+              </span>
+              <!-- POSTER: to update the poster, replace static/pdfs/SCALAR_poster.pdf (keep the file name). -->
+              <span class="link-block">
+                <a href="./static/pdfs/SCALAR_poster.pdf" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1h-8v2h3v2H8v-2h3v-2H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm1 2v10h16V6H4zm2 8 3.5-4.5 2.5 3 2-2.5L18 14H6z"/></svg></span>
+                  <span>Poster</span>
+                </a>
+              </span>
+            </div>
+          </div>
+          <img class="publication-logo" src="./static/images/logo_biu_engineering_dark.png" alt="The Alexander Kofkin Faculty of Engineering, Bar-Ilan University">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== TAKEAWAY + TEASER ============================== -->
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <div class="scalar-col">
+        <!-- takeaway: same wording and numbers as the poster banner (paper: abstract, Sec. 5, Table 2) -->
+        <p class="scalar-hero-context has-text-centered"><span class="scalar-accent">SCALAR</span> is a <span class="scalar-accent">plug-and-play</span> module that controls the pseudo-label distribution over a short temporal window.</p>
+        <h2 class="scalar-hero-message has-text-centered">In our experiments, SCALAR's benefit is largest when class usage contracts and adaptation becomes unstable.</h2>
+        <div class="scalar-hero-result">
+          <div class="scalar-hero-stats">
+            <p class="scalar-stat"><span class="scalar-stat-num"><span class="is-baseline">86.8%</span> <span class="scalar-arrow" aria-hidden="true">→</span><span class="is-sr-only"> to </span> <span class="is-scalar">48.1%</span></span> <span class="scalar-stat-label">corruption error</span></p>
+            <p class="scalar-stat"><span class="scalar-stat-num"><span class="is-baseline">2/3</span> <span class="scalar-arrow" aria-hidden="true">→</span><span class="is-sr-only"> to </span> <span class="is-scalar">0/3</span></span> <span class="scalar-stat-label">collapsed runs</span></p>
+          </div>
+          <p class="scalar-hero-conditions"><strong class="is-baseline">Baseline</strong> → <strong class="is-scalar">SCALAR-U</strong> (uniform prior). Fixed-skew ImageNet-C, high speed; mean over three runs (Table&nbsp;2).</p>
+        </div>
+        <figure class="scalar-figure">
+          <a href="./static/images/D1_collapse_with_scalar.svg"><img src="./static/images/D1_collapse_with_scalar.svg" alt="Error and effective number of pseudo-label classes over a dynamic-skew ImageNet-C stream, for the baseline and for SCALAR with a uniform prior. The baseline's class usage contracts around the third corruption and its error rises sharply around the seventh; with SCALAR class usage stays diverse and there is no sharp rise in error."></a>
+          <figcaption>A different setting from the numbers above: a dynamic-skew ImageNet-C stream with fast adaptation (ViT-B/16, severity 5). <i>C</i><sub>eff</sub> is the effective number of classes in the teacher's pseudo-labels, measured before Sinkhorn balancing; it is a label-free diagnostic, not an accuracy measure. Curves re-plotted from Fig.&nbsp;2 of the paper.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== ABSTRACT ============================== -->
+<section class="section" id="abstract">
+  <div class="container is-max-desktop">
+    <div class="scalar-col">
+      <h2 class="title is-3 has-text-centered">Abstract</h2>
+      <div class="content has-text-left">
+        <p>Continual Test-Time Adaptation (CTTA) methods update models online using a stream of unlabeled data to overcome distribution shifts encountered at test time. However, CTTA is often unstable, as it can reinforce biases in early predictions and increasingly predict only a few classes, resulting in drift or even collapse. In this paper, we identify narrowing pseudo-label class usage as an indicator of CTTA instability and quantify this behavior. Most existing methods have attempted to address this issue by either selecting reliable adaptation samples or re-weighting the loss to encourage diverse pseudo-labels, but they do not explicitly enforce a class marginal over a temporal window. Instead, we propose Sinkhorn Class-Marginal Regularization (SCALAR), a simple plug-and-play module that controls the pseudo-label distribution over a short temporal window. SCALAR works by maintaining recent predictions in a buffer, balancing their class distribution via the Sinkhorn algorithm to match a specified target distribution, and using the balanced soft targets for adaptation. Without changing the model architecture, SCALAR maintains the per-step runtime and increases the peak allocated GPU memory by only 10&nbsp;MB on ImageNet-C. Our method is particularly effective on skewed, non-stationary data with severe distribution shifts, where SCALAR significantly alleviates drift and collapse when combined with existing stabilization methods based on entropy or diversity.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== METHOD ============================== -->
+<section class="section" id="method">
+  <div class="container is-max-desktop">
+    <div class="scalar-col">
+      <h2 class="title is-3 has-text-centered">Method</h2>
+
+      <!-- intuition (paper, Sec. 1) -->
+      <div class="content has-text-left">
+        <p>In CTTA, the adaptation signal is driven by the model's own predictions. Small biases can cause the adaptation signal to focus on fewer classes even in approximately balanced data streams due to the self-training effect. This can cause the pseudo-label distribution to become less diverse and eventually collapse to a small subset of classes.</p>
+        <p>SCALAR controls the temporal class marginals of the pseudo-labels, which form the supervision signal in CTTA. It maintains a short first-in-first-out queue of recent teacher logits and balances their class marginals over this window using the Sinkhorn–Knopp algorithm. This generates soft labels by rescaling teacher predictions so their class marginals over the window are close to a user-specified target prior (uniform by default). The architecture, optimizer, and update schedule remain the same.</p>
+      </div>
+      <figure class="scalar-figure">
+        <a href="./static/images/pipeline.png"><img src="./static/images/pipeline.png" alt="SCALAR framework: teacher logits enter a FIFO window, are balanced with Sinkhorn toward a target prior, and the balanced targets supervise the student alongside the baseline consistency loss. The teacher is updated by EMA."></a>
+        <figcaption>Overview of the SCALAR framework in the main teacher–student setup. Recent teacher logits are balanced toward a target prior over a temporal window, and the balanced targets supervise the student alongside the baseline consistency loss.</figcaption>
+      </figure>
+
+      <!-- contrast with existing methods (paper, Sec. 1 and App. B) -->
+      <div class="content has-text-left">
+        <p>Existing CTTA methods attempt to mitigate temporal instabilities by modifying local model updates, for example by filtering out potentially unreliable predictions, promoting pseudo-label diversity, or adding regularization toward the source model. However, they do not explicitly project window-level pseudo-label class marginals toward a specified target. SCALAR instead acts on the pseudo-labels themselves, jointly over the window. The constraints apply to the whole window: individual samples can still have different class distributions.</p>
+      </div>
+      <figure class="scalar-figure">
+        <a href="./static/images/C_weighting_vs_balancing.svg"><img src="./static/images/C_weighting_vs_balancing.svg" alt="Left: sample selection or re-weighting leaves targets unchanged and affects class usage only indirectly. Right: SCALAR re-balances the targets so the window marginal is brought close to the prior; for one sample the top class changes."></a>
+        <figcaption>Left: a representative prior approach. Right: SCALAR balances only the window-level marginal; individual targets are not forced to be uniform. Illustrative example: a window of 64 samples and 6 classes, balanced with five Sinkhorn iterations. Since classes are rescaled by different factors, their ordering within a sample can change.</figcaption>
+      </figure>
+
+      <!-- why a uniform prior (paper, Sec. 1) -->
+      <h3 class="title is-4">Why a uniform prior?</h3>
+      <div class="content has-text-left">
+        <p>SCALAR is not intended to recover the test-time class prior but to stabilize the supervision signal observed by the student. While providing the correct class prior can reduce corruption errors, SCALAR with a uniform prior still provides substantial stabilization even in skewed settings. However, a uniform prior can slightly hinder the model's ability to specialize to target classes if the target distribution consists of only a subset of source classes and the model is already stably adapting to them (see <a href="#limitations">When it helps less</a>). In our experiments, the correct prior is used only as an oracle reference (SCALAR-C).</p>
+      </div>
+
+      <!-- implementation details (paper, Sec. 3.2, 4.1, App. A.3, F, G) -->
+      <details class="scalar-details">
+        <summary>Implementation details</summary>
+        <div class="content">
+          <p class="scalar-eq-name">Sinkhorn–Knopp balancing over the window</p>
+          <div class="scalar-equation"><img src="./static/images/eq_sinkhorn.svg" alt="Sinkhorn update: row-normalize Q, then scale each column so the column sums match N times the prior pi."></div>
+          <ul>
+            <li><strong>Balancing.</strong> Starting from the window's probability matrix, <i>K</i> rounds of row normalization and column scaling are followed by a final row normalization. After a finite number of iterations, the column sums approximately match <i>N</i>π. The last <i>B</i> rows are used as the balanced targets for the current batch.</li>
+            <li><strong>Settings.</strong> Unless otherwise stated: <i>N</i> = 1024, τ = 0.1, λ = 0.5, <i>K</i> = 5. For EATA, whose entropy filter retains only sharply peaked predictions: τ = 0.7 and <i>N</i> = 4096.</li>
+            <li><strong>Warm-up.</strong> While the queue fills, training uses the consistency loss alone.</li>
+            <li><strong>With EATA.</strong> The queue stores the logits of the samples that EATA selects for the update, and the loss combines EATA's weighted entropy with the cross-entropy to the balanced targets, with weights 1&nbsp;−&nbsp;λ and λ. In all EATA experiments, with or without SCALAR, the Fisher regularizer is disabled.</li>
+            <li><strong>With TENT.</strong> Since TENT has no teacher, SCALAR stores the model's own logits in the queue, and the loss combines the entropy with the cross-entropy to the balanced targets.</li>
+            <li><strong>Cost.</strong> Each update costs <i>O</i>(<i>KNC</i>) time and <i>O</i>(<i>NC</i>) memory. On ImageNet-C, measured per-step time is unchanged within noise (0.1063&nbsp;s → 0.1062&nbsp;s), and peak GPU memory increases by 10&nbsp;MB allocated / 20&nbsp;MB reserved.</li>
+            <li><strong>Collapse criterion.</strong> A run is counted as collapsed when its post-stream clean error exceeds 95%.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== RESULTS ============================== -->
+<section class="section" id="results">
+  <div class="container is-max-desktop">
+    <div class="scalar-col">
+      <h2 class="title is-3 has-text-centered">Results</h2>
+
+      <h3 class="title is-4">Fixed skew strength across adaptation speeds</h3>
+      <div class="content has-text-left">
+        <p>In high-speed regimes, where the baseline collapses in 2/3 runs, SCALAR with a uniform prior (SCALAR-U) reduces the corruption error from 86.8% to 48.1% and the post-stream clean error from 76.4% to 21.1%. Knowing the prior (SCALAR-C, an oracle reference) improves accuracy further, but is not required for the observed stabilization.</p>
+      </div>
+      <figure class="scalar-figure">
+        <a href="./static/images/D2_adaptation_speed_table2.svg"><img src="./static/images/D2_adaptation_speed_table2.svg" alt="Average error at high, medium and low adaptation speed for the baseline, SCALAR-U and SCALAR-C. High speed: 86.8, 48.1, 46.1; the baseline collapsed in 2 of 3 runs and the SCALAR variants in 0 of 3. Medium: 48.3, 42.9, 42.5. Low: 47.5, 49.1, 48.2."></a>
+        <figcaption>ImageNet-C, severity 5, ViT-B/16. Each corruption segment has 50 head classes with a 100:1 per-class head–tail ratio; the head classes are reshuffled across segments. Mean ± SD over three runs (Table&nbsp;2).</figcaption>
+      </figure>
+
+      <h3 class="title is-4">Added to EATA and to TENT</h3>
+      <div class="content has-text-left">
+        <p>Under aggressive adaptation, EATA's average error rises to 77.0% and it collapses in four of eight runs; with SCALAR, none of the eight runs collapses and the average error is 57.0%. At high adaptation speed, where TENT collapses in all three runs, SCALAR reduces corruption error from 95.9% to 69.8% and clean error from 99.6% to 43.3%.</p>
+      </div>
+      <figure class="scalar-figure">
+        <a href="./static/images/E_plugin_table4_table7.svg"><img src="./static/images/E_plugin_table4_table7.svg" alt="Average error for EATA and TENT with and without SCALAR. EATA stable: 50.8 vs 49.6. EATA aggressive: 77.0 (4 of 8 runs collapsed) vs 57.0 (0 of 8). TENT optimal: 67.5 vs 66.5. TENT medium: 88.3 (3 of 3 collapsed) vs 67.4 (0 of 3). TENT high: 95.9 (3 of 3 collapsed) vs 69.8 (0 of 3)."></a>
+        <figcaption>ImageNet-C, severity 5. EATA: dynamic label skew, ViT-B/16 (Table&nbsp;4). TENT: standard stream, ResNet-50 (Table&nbsp;7).</figcaption>
+      </figure>
+
+      <!-- sharpening comparison (paper, App. E.4, Table 16) -->
+      <h3 class="title is-4">Balancing compared with target sharpening</h3>
+      <div class="content has-text-left">
+        <p>The sharpened variant replaces the balanced targets with softmax(<i>z<sub>u</sub></i>/τ), keeping the same warm-up length, temperature (τ&nbsp;=&nbsp;0.1), and mixing weight (λ&nbsp;=&nbsp;0.5). Sharpening does not give a consistent improvement over the baseline, with both methods collapsing in two of the three runs. SCALAR-U gives lower corruption and final clean errors than sharpening in this comparison, suggesting that sharpening targets alone does not account for the benefit of balancing across the window.</p>
+      </div>
+      <figure class="scalar-figure">
+        <div class="table-container">
+        <table class="table is-fullwidth scalar-table">
+          <thead><tr><th>Method</th><th>Avg. corruption error (%)</th><th>Final clean error (%)</th><th>Collapsed runs</th></tr></thead>
+          <tbody>
+            <tr><td>Baseline (w/o SCALAR)</td><td>86.8 ± 14.4</td><td>76.4 ± 40.6</td><td>2/3</td></tr>
+            <tr><td>Sharpening</td><td>90.7 ± 6.5</td><td>74.7 ± 43.3</td><td>2/3</td></tr>
+            <tr class="scalar-row"><td>SCALAR-U</td><td>48.1 ± 1.1</td><td>21.1 ± 0.5</td><td>0/3</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p class="scalar-swipe-hint">Scroll the table sideways to see all columns.</p>
+        <figcaption>Fixed-skew ImageNet-C, severity 5, high speed. Mean ± SD over three runs (Table&nbsp;16).</figcaption>
+      </figure>
+
+      <!-- balanced benchmarks (paper, Sec. 4.2, Table 1) -->
+      <h3 class="title is-4">Standard balanced benchmarks</h3>
+      <div class="content has-text-left">
+        <p>On standard balanced corruption benchmarks, where contraction is mild, SCALAR gives moderate improvements over the same teacher–student baseline: 38.1% → 36.1% on ImageNet-C, 24.7% → 23.2% on CIFAR-100-C, and 10.3% → 8.1% on CIFAR-10-C (average error over 15 corruptions, ViT-B/16). Its benefit is larger in unstable regimes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== LIMITATIONS ============================== -->
+<section class="section" id="limitations">
+  <div class="container is-max-desktop">
+    <div class="scalar-col">
+      <h2 class="title is-3 has-text-centered">When it helps less</h2>
+      <div class="content">
+        <ul>
+          <li><strong>Already-stable adaptation.</strong> At low speed the corruption error is 49.1% with SCALAR-U versus 47.5% without, consistent with over-regularization when adaptation is already stable.</li>
+          <li><strong>Persistent class absence.</strong> When only 50 of 1000 classes ever appear, a uniform target limits specialization to the present classes; an oracle prior matching the stream's class distribution restores it.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== BIBTEX ============================== -->
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop">
+    <div class="scalar-col content">
+      <h2 class="title">BibTeX</h2>
+      <div class="scalar-bib">
+        <button type="button" id="copy-bibtex">Copy</button>
+<pre><code id="bibtex">@inproceedings{amar2026scalar,
+  title     = {Controlling Temporal Pseudo-Label Marginals for Stable Online Test-Time Adaptation},
+  author    = {Amar, Rani and Lindenbaum, Ofir},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2026}
+}</code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container is-max-desktop">
+    <div class="scalar-col content has-text-centered">
+      <p>Ofir Lindenbaum was supported by the MOST grant No. 0007341.</p>
+      <p>This page is built on the <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a> project page template, licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="./static/js/main.js"></script>
+</body>
+</html>

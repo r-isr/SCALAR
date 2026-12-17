@@ -1,0 +1,93 @@
+/* SCALAR overrides on top of the Nerfies template (bulma.min.css + index.css).
+   One palette for the whole page, shared with the figures (source/scripts/poster_style.py). */
+:root {
+  --biu-green: #004128;      /* institutional colour: buttons, author links */
+  --scalar: #E8650A;         /* SCALAR orange (figures) */
+  --scalar-dark: #B84E00;    /* orange for text and links */
+  --scalar-tint: #FFF1E0;
+  --baseline: #7C99B4;       /* baseline steel blue (figures) */
+  --baseline-dark: #4C6A86;  /* baseline blue for text */
+  --ink: #1B2430;
+  --muted: #5B6673;
+  --rule: #DDE2E7;
+}
+html { color-scheme: light; }
+body { color: var(--ink); }
+.title, .subtitle, .content, .content h1, .content h2, .content h3, strong { color: var(--ink); }
+
+/* one column width for text and figures alike */
+.scalar-col { max-width: 880px; margin-left: auto; margin-right: auto; }
+.section { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+
+/* hero */
+.publication-title { line-height: 1.15 !important; }
+.publication-authors a { color: var(--biu-green) !important; font-weight: 600; }
+.publication-venue { color: var(--scalar-dark); margin: 0.6rem auto 0; }
+.publication-logo { display: block; width: 250px; max-width: 70%; height: auto; margin: 1.2rem auto 0; }
+.button.is-dark { background-color: var(--biu-green); }
+.button.is-dark:hover, .button.is-dark:focus { background-color: #00593A; }
+.button .icon svg { width: 1.05em; height: 1.05em; fill: currentColor; }
+a { color: var(--scalar-dark); }
+a:hover { color: var(--scalar); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--scalar); outline-offset: 3px; }
+
+/* teaser: context line, takeaway, headline result (same hierarchy as the poster banner) */
+.scalar-hero-context { font-size: 1.15rem; line-height: 1.45; margin-bottom: 0.5rem; }
+.scalar-hero-message { font-size: 1.6rem; font-weight: 700; line-height: 1.3; color: var(--ink); margin: 0 auto 1.4rem; max-width: 50rem; text-wrap: balance; }
+.scalar-accent, .is-scalar { color: var(--scalar-dark); }
+.is-baseline { color: var(--baseline-dark); }
+.scalar-hero-result { background: var(--scalar-tint); border-radius: 12px; padding: 1.1rem 1.25rem 1rem; margin-bottom: 2rem; text-align: center; }
+.scalar-hero-stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 3rem; }
+.scalar-stat { margin: 0; display: flex; flex-direction: column; align-items: center; }
+.scalar-stat-num { font-size: 2.2rem; font-weight: 700; line-height: 1.15; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.scalar-arrow { color: var(--muted); font-weight: 400; }
+.scalar-stat-label { font-size: 1rem; color: var(--ink); }
+.scalar-hero-conditions { margin: 0.7rem 0 0; font-size: 0.85rem; line-height: 1.5; color: var(--muted); }
+.scalar-hero-conditions strong.is-baseline { color: var(--baseline-dark); }
+.scalar-hero-conditions strong.is-scalar { color: var(--scalar-dark); }
+
+/* figures */
+figure.scalar-figure { margin: 1.5rem 0 1.75rem; }
+figure.scalar-figure a { display: block; }
+figure.scalar-figure img { display: block; width: 100%; height: auto; }
+figure.scalar-figure figcaption { margin-top: 0.6rem; color: var(--muted); font-size: 0.9rem; line-height: 1.5; text-align: center; }
+.scalar-equation { margin: 1.25rem 0 0.5rem; overflow-x: auto; text-align: center; }
+.scalar-equation img { width: 100%; max-width: 640px; min-width: 460px; height: auto; }
+.scalar-eq-name { font-weight: 600; text-align: center; margin-top: 1.5rem; }
+.title.is-4 { margin-top: 2.25rem; }
+
+/* collapsible implementation details */
+.scalar-details { margin-top: 2rem; border: 1px solid var(--rule); border-radius: 8px; padding: 0.25rem 1.25rem; }
+.scalar-details summary { cursor: pointer; font-weight: 600; font-size: 1.1rem; padding: 0.75rem 0; color: var(--biu-green); }
+.scalar-details[open] summary { border-bottom: 1px solid var(--rule); margin-bottom: 1rem; }
+.scalar-details .content { padding-bottom: 0.75rem; }
+.scalar-details .scalar-eq-name { margin-top: 0.5rem; }
+.scalar-details li { margin-bottom: 0.5rem; }
+
+/* results table */
+.scalar-table { font-size: 0.95rem; min-width: 30rem; }
+figure.scalar-figure .table-container { margin-bottom: 0; }
+.scalar-table th { color: var(--ink) !important; border-bottom: 2px solid var(--ink) !important; }
+.scalar-table td, .scalar-table th { text-align: center !important; vertical-align: middle; }
+.scalar-table td:first-child, .scalar-table th:first-child { text-align: left !important; }
+.scalar-table .scalar-row td { background: var(--scalar-tint); font-weight: 600; }
+
+/* BibTeX */
+#BibTeX .scalar-bib { position: relative; }
+#BibTeX pre { background: #F2F4F6; border-radius: 8px; padding: 1.1rem 1.25rem; font-size: 0.85rem; overflow-x: auto; color: var(--ink); }
+#copy-bibtex { position: absolute; top: 0.6rem; right: 0.6rem; font: inherit; font-size: 0.8rem; font-weight: 600; padding: 0.25rem 0.75rem;
+  border-radius: 999px; border: 1.5px solid var(--scalar-dark); background: #FFFFFF; color: var(--scalar-dark); cursor: pointer; }
+#copy-bibtex:hover { background: var(--scalar-tint); }
+
+.footer { padding: 2.5rem 1.5rem; color: var(--muted); font-size: 0.9rem; }
+
+/* small screens */
+.scalar-swipe-hint { display: none; margin: 0.4rem 0 0; font-size: 0.85rem; color: var(--muted); text-align: center; }
+@media (max-width: 560px) { .scalar-swipe-hint { display: block; } }
+@media (max-width: 480px) { .publication-title { font-size: 1.6rem !important; } .scalar-hero-message { font-size: 1.3rem; } .scalar-stat-num { font-size: 1.8rem; } }
+
+/* click-to-enlarge (static/js/main.js) */
+figure.scalar-figure img { cursor: zoom-in; }
+.scalar-lightbox { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center;
+  background: rgba(12, 17, 22, 0.9); cursor: zoom-out; padding: 2vh 2vw; }
+.scalar-lightbox img { width: min(96vw, 1700px); max-height: 94vh; object-fit: contain; background: #FFFFFF; border-radius: 6px; cursor: zoom-out; }
