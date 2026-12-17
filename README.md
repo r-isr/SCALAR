@@ -1,19 +1,36 @@
+
 # Controlling Temporal Pseudo-Label Marginals for Stable Online Test-Time Adaptation
 
-Code for **SCALAR** (Sinkhorn Class-Marginal Regularization).
+**Rani Amar, Ofir Lindenbaum**  
+Faculty of Engineering, Bar-Ilan University
+
+**NeurIPS 2026**
+
+[![Paper](https://img.shields.io/badge/Paper-arXiv-b31b1b)](https://arxiv.org/abs/2611.12242)
+[![Project Page](https://img.shields.io/badge/Project-Page-006b54)](https://r-isr.github.io/SCALAR/)
+[![Poster](https://img.shields.io/badge/Poster-PDF-blue)](https://r-isr.github.io/SCALAR/static/pdfs/SCALAR_poster.pdf)
+[![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+Official PyTorch implementation of **SCALAR** (Sinkhorn Class-Marginal Regularization).
+
+## Overview
+
+Continual test-time adaptation (CTTA) allows models to adapt online to changing data distributions without labels. However, adaptation can become unstable when early prediction biases are reinforced, causing pseudo-labels to concentrate on a few classes and leading to drift or collapse.
+
+**SCALAR** is a lightweight, plug-and-play module that controls the pseudo-label class distribution over a short temporal window using Sinkhorn balancing.
 
 ![SCALAR overview](figures/scalar-overview.png)
 
-Continual test-time adaptation (CTTA) updates models online with streams of
-unlabeled data as distributions shift. However, CTTA can become unstable by
-reinforcing early prediction biases, causing pseudo-labels to concentrate on a few
-classes and resulting in drift or collapse. We found this instability is linked to the
-narrowing of pseudo-label class usage over time. Most CTTA methods aim to
-improve reliability or diversity by selecting samples or adjusting loss weights, but
-they do not directly control pseudo-label distribution across classes over time. We
-introduce SCALAR (Sinkhorn Class-Marginal Regularization), a simple plug-in
-module that enables temporal control over pseudo-label distribution within a short
-window of recent predictions.
+SCALAR's benefit is largest when class usage contracts and adaptation becomes unstable.
+
+For example, under fixed label skew and high adaptation speed on ImageNet-C, SCALAR with a uniform target prior:
+
+- Reduces mean corruption error from **86.8% to 48.1%**.
+- Reduces collapsed runs from **2/3 to 0/3**.
+
+SCALAR can be integrated into existing test-time adaptation methods without modifying the model architecture.
+
+Visit our [project page](https://r-isr.github.io/SCALAR/) for more results, visualizations, and an explanation of the method.
 
 ## Installation
 
@@ -29,6 +46,7 @@ pip install -r requirements.txt
 ## Data and models
 
 Datasets (ImageNet-C, CIFAR-10-C, CIFAR-100-C), source checkpoints and the expected folder layout are described in [DATA.md](DATA.md).
+
 Datasets and checkpoints are obtained from their original sources and are subject to their respective licenses.
 
 ## Usage
@@ -51,6 +69,23 @@ Main options of `main.py` (set inside the scripts):
 | `--window` | int | size of the FIFO logit window |
 | `--skew` | `none`, `fixed`, `dynamic` | label skew of the test stream (default: `none`) |
 | `--data_set` | `imagenet`, `cifar10`, `cifar100` | dataset |
+
+## Citation
+
+If you find SCALAR useful in your research, please consider citing our work:
+
+```bibtex
+@article{amar2026scalar,
+  title={Controlling Temporal Pseudo-Label Marginals for Stable Online Test-Time Adaptation},
+  author={Amar, Rani and Lindenbaum, Ofir},
+  journal={arXiv preprint arXiv:2611.12242},
+  year={2026}
+}
+```
+
+## Questions and feedback
+
+Questions, feedback, and contributions are welcome. Feel free to open a [GitHub issue](https://github.com/r-isr/SCALAR/issues).
 
 ## Acknowledgement
 
