@@ -1,5 +1,5 @@
 
-# Controlling Temporal Pseudo-Label Marginals for Stable Online Test-Time Adaptation
+# [NeurIPS 2026] Controlling Temporal Pseudo-Label Marginals for Stable Online Test-Time Adaptation
 
 **Rani Amar, Ofir Lindenbaum**  
 Faculty of Engineering, Bar-Ilan University
