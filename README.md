@@ -4,7 +4,6 @@
 **Rani Amar, Ofir Lindenbaum**  
 Faculty of Engineering, Bar-Ilan University
 
-**NeurIPS 2026**
 
 [![Paper](https://img.shields.io/badge/Paper-arXiv-b31b1b)](https://arxiv.org/abs/2611.12242)
 [![Project Page](https://img.shields.io/badge/Project-Page-006b54)](https://r-isr.github.io/SCALAR/)
