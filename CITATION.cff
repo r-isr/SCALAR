@@ -1,0 +1,33 @@
+
+cff-version: 1.2.0
+message: "If you use SCALAR in your research, please cite our paper."
+title: "SCALAR: Sinkhorn Class-Marginal Regularization"
+type: software
+authors:
+  - given-names: Rani
+    family-names: Amar
+    affiliation: Bar-Ilan University
+  - given-names: Ofir
+    family-names: Lindenbaum
+    affiliation: Bar-Ilan University
+repository-code: "https://github.com/r-isr/SCALAR"
+url: "https://r-isr.github.io/SCALAR/"
+license: MIT
+keywords:
+  - continual test-time adaptation
+  - online test-time adaptation
+  - distribution shift
+  - pseudo-labeling
+  - Sinkhorn balancing
+  - computer vision
+preferred-citation:
+  type: article
+  title: "Controlling Temporal Pseudo-Label Marginals for Stable Online Test-Time Adaptation"
+  authors:
+    - given-names: Rani
+      family-names: Amar
+    - given-names: Ofir
+      family-names: Lindenbaum
+  journal: "arXiv preprint arXiv:2611.12242"
+  year: 2026
+  url: "https://arxiv.org/abs/2611.12242"
